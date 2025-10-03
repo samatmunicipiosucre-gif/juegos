@@ -1,0 +1,291 @@
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Tarjetas de instrucciones */
+.info-card {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.info-card i {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* Sistema de puntos */
+.point-card {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.point-card:hover {
+    transform: scale(1.05);
+}
+
+.point-card .points {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Contenedor de pistas */
+.hints-container {
+    animation: slideIn 0.5s ease;
+}
+
+/* Estilos para las pistas */
+.hint-box {
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.hint-text {
+    display: none;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+    animation: slideIn 0.3s ease;
+}
+
+.hint-text.revealed {
+    display: block;
+}
+
+.hint-button {
+    transition: all 0.3s ease;
+}
+
+.hint-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+.hint-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Sección de respuesta */
+.answer-section {
+    animation: slideIn 0.5s ease;
+}
+
+#answerInput {
+    border: 2px solid #dee2e6;
+    transition: border-color 0.3s ease;
+}
+
+#answerInput:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+/* Estadísticas y resultados */
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Barra de progreso */
+.progress {
+    height: 1rem;
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(45deg, #ffc107, #ff9800);
+    transition: width 0.6s ease;
+}
+
+/* Timer */
+.timer-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#timer {
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+#timer.text-danger {
+    animation: pulse 1s infinite;
+}
+
+/* Consejos */
+.tip-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tip-card i {
+    color: #ffc107;
+}
+
+/* Animaciones para modales */
+.modal.fade .modal-dialog {
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1);
+}
+
+/* Efectos hover para botones */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Animación para puntos ganados */
+@keyframes scoreIncrement {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.score-increment {
+    animation: scoreIncrement 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-card {
+        margin-bottom: 1rem;
+    }
+
+    .point-card {
+        margin-bottom: 1rem;
+    }
+
+    .hint-button {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+
+    .timer-display {
+        font-size: 1.2rem;
+    }
+
+    #timer {
+        font-size: 1.2rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+/* Estilos para la pantalla de resultados */
+.final-score {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.stats-container {
+    margin-top: 2rem;
+}
+
+/* Estilos para las pistas reveladas */
+.hint-text.revealed {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #ffc107;
+    padding-left: 1rem;
+}
+
+/* Estilos para el botón de saltar */
+.btn-danger {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    border: none;
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Estilos para el modal de saltar */
+#skipModal .modal-content {
+    border: none;
+    box-shadow: 0 0 30px rgba(220, 53, 69, 0.3);
+}
+
+#skipModal .modal-body {
+    padding: 2rem;
+}
+
+#skipModal i {
+    color: rgba(255, 255, 255, 0.9);
+    animation: pulse 1s infinite;
+} 

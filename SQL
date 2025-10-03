@@ -1,0 +1,30 @@
+CREATE TABLE `scores` (
+	`id` INT NOT NULL AUTO_INCREMENT,
+	`user_id` INT NOT NULL,
+	`score` INT NOT NULL,
+	`game_type` ENUM('pregunta-explosiva', 'versiculo-secreto', 'quien-soy') NOT NULL,
+	`game_date` TIMESTAMP NULL DEFAULT (CURRENT_TIMESTAMP),
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `idx_score` (`score` DESC) USING BTREE,
+	INDEX `idx_user_score` (`user_id`, `score`) USING BTREE,
+	INDEX `idx_user_game` (`user_id`, `game_type`) USING BTREE,
+	CONSTRAINT `scores_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=5
+;
+
+CREATE TABLE `users` (
+	`id` INT NOT NULL AUTO_INCREMENT,
+	`username` VARCHAR(50) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`password` VARCHAR(255) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`created_at` TIMESTAMP NULL DEFAULT (CURRENT_TIMESTAMP),
+	PRIMARY KEY (`id`) USING BTREE,
+	UNIQUE INDEX `username` (`username`) USING BTREE,
+	INDEX `idx_username` (`username`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=2
+;

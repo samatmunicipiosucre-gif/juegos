@@ -1,0 +1,357 @@
+/* Estilos generales */
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    min-height: 100vh;
+}
+
+.game-screen {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Estilos de la bomba y temporizador */
+.bomb-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 50%;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.bomb-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.timer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.7),
+        0 0 20px rgba(255, 0, 0, 0.5),
+        0 0 30px rgba(255, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* Animación de la bomba */
+@keyframes bounce {
+    from {
+        transform: translateY(0) scale(1);
+    }
+    to {
+        transform: translateY(-15px) scale(1.05);
+    }
+}
+
+.bomb-container.urgent {
+    animation: urgent 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes urgent {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+    to {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+    }
+}
+
+/* Estilos de las preguntas y respuestas */
+.question-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.answers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.answer-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.answer-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para respuestas correctas e incorrectas */
+.answer-correct {
+    background: rgba(40, 167, 69, 0.3) !important;
+    border-color: #28a745 !important;
+}
+
+.answer-incorrect {
+    background: rgba(220, 53, 69, 0.3) !important;
+    border-color: #dc3545 !important;
+}
+
+/* Barra de progreso */
+.progress {
+    height: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Animaciones de explosión */
+.explosion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.explosion-animation i {
+    color: #ff4444;
+    animation: explode 0.5s ease-out;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Estilos de la pantalla de inicio */
+.rules-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.rules-container ul li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Estilos de la pantalla de resultados */
+.final-score {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Efectos hover en botones */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para las tarjetas de información */
+.info-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card h3 {
+    color: #ffc107;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.info-card ul li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.tip-card {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    height: 100%;
+}
+
+.tip-card i {
+    color: #ffc107;
+}
+
+.tip-card p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Estilos para el badge de dificultad */
+.difficulty-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.difficulty-badge.easy {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 2px solid #28a745;
+}
+
+.difficulty-badge.medium {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 2px solid #ffc107;
+}
+
+.difficulty-badge.hard {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 2px solid #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bomb-container {
+        width: 150px;
+        height: 150px;
+        margin: 20px auto;
+    }
+
+    .timer {
+        font-size: 3rem;
+    }
+
+    .answers-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .answer-button {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bomb-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .timer {
+        font-size: 2.5rem;
+    }
+} 
+
+/* Estilos para el Modal de Un Solo Intento */
+#oneAttemptModal .modal-content {
+    border: none;
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.3);
+}
+
+#oneAttemptModal .modal-header {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#oneAttemptModal .info-icon {
+    margin: 20px 0;
+}
+
+#oneAttemptModal .explanation {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+#oneAttemptModal .explanation p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+#oneAttemptModal .explanation ul li {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+#oneAttemptModal .next-steps {
+    margin-top: 20px;
+}
+
+#oneAttemptModal .btn-warning {
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+#oneAttemptModal .btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+/* Animaciones para el modal */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#oneAttemptModal.show .modal-content {
+    animation: modalFadeIn 0.5s ease-out;
+} 

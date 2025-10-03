@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Bíblicos - Inicio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-primary">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-book-bible me-2"></i>Juegos Bíblicos
+            </a>
+            <button class="btn btn-outline-light" id="loginBtn" data-bs-toggle="modal" data-bs-target="#authModal">
+                <i class="fas fa-user me-2"></i>Ingresar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Hero Section -->
+        <div class="hero-section text-center text-light mb-5">
+            <h1 class="display-4 mb-4">¡Bienvenido a Juegos Bíblicos!</h1>
+            <p class="lead mb-4">Pon a prueba tu conocimiento bíblico de una manera divertida y desafiante</p>
+            <div class="stats-cards row justify-content-center mb-5">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-users fa-2x mb-3"></i>
+                        <h3>Comunidad Activa</h3>
+                        <p>¡Únete a otros jugadores!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-trophy fa-2x mb-3"></i>
+                        <h3>Premios Especiales</h3>
+                        <p>Gana recompensas únicas</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-star fa-2x mb-3"></i>
+                        <h3>Sistema de Puntos</h3>
+                        <p>Compite por el primer lugar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juegos Section -->
+        <section class="games-section mb-5">
+            <h2 class="text-center text-light mb-4">🎮 Juegos Disponibles 🎮</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-4">
+                    <div class="game-card">
+                        <div class="game-card-header">
+                            <div class="game-icon">
+                                <i class="fas fa-bomb fa-3x"></i>
+                            </div>
+                            <span class="difficulty-badge easy">
+                                <i class="fas fa-star me-1"></i>Fácil
+                            </span>
+                        </div>
+                        <div class="game-card-body">
+                            <h3>Pregunta Explosiva</h3>
+                            <p>¡Pon a prueba tus conocimientos bíblicos contra reloj! Responde antes de que la bomba explote.</p>
+                            <div class="game-features">
+                                <span><i class="fas fa-clock me-2"></i>60 segundos</span>
+                                <span><i class="fas fa-star me-2"></i>100 pts por respuesta</span>
+                            </div>
+                            <div class="game-availability" id="pregunta-explosiva-availability">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Disponible: 17 de julio, 8:00 AM
+                                </small>
+                            </div>
+                        </div>
+                        <button onclick="checkLoginAndPlay('pregunta-explosiva')" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>¡Jugar Ahora!
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="game-card">
+                        <div class="game-card-header">
+                            <div class="game-icon">
+                                <i class="fas fa-book-bible fa-3x"></i>
+                            </div>
+                            <span class="difficulty-badge medium">
+                                <i class="fas fa-star me-1"></i>Medio
+                            </span>
+                        </div>
+                        <div class="game-card-body">
+                            <h3>Versículo Secreto</h3>
+                            <p>¡Completa los versículos arrastrando las palabras correctas! Demuestra tu conocimiento de las Escrituras.</p>
+                            <div class="game-features">
+                                <span><i class="fas fa-clock me-2"></i>30 segundos</span>
+                                <span><i class="fas fa-star me-2"></i>150 pts por acierto</span>
+                            </div>
+                            <div class="game-availability" id="versiculo-secreto-availability">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Disponible: 18 de julio, 8:00 AM
+                                </small>
+                            </div>
+                        </div>
+                        <button onclick="checkLoginAndPlay('versiculo-secreto')" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>¡Jugar Ahora!
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="game-card">
+                        <div class="game-card-header">
+                            <div class="game-icon">
+                                <i class="fas fa-question-circle fa-3x"></i>
+                            </div>
+                            <span class="difficulty-badge hard">
+                                <i class="fas fa-star me-1"></i>Difícil
+                            </span>
+                        </div>
+                        <div class="game-card-body">
+                            <h3>¿Quién Soy?</h3>
+                            <p>¡Adivina el personaje bíblico con el menor número de pistas posible! Cuantas menos pistas uses, más puntos ganarás.</p>
+                            <div class="game-features">
+                                <span><i class="fas fa-clock me-2"></i>60 segundos</span>
+                                <span><i class="fas fa-star me-2"></i>300 pts máximo</span>
+                            </div>
+                            <div class="game-availability" id="quien-soy-availability">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Disponible: 19 de julio, 8:00 AM - 3:00 PM
+                                </small>
+                            </div>
+                        </div>
+                        <button onclick="checkLoginAndPlay('quien-soy')" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>¡Jugar Ahora!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Puntajes Section -->
+        <section class="leaderboard-section">
+            <div class="section-header text-center text-light mb-4">
+                <h2 class="mb-3">📊 Tabla de Puntajes 📊</h2>
+                <p class="lead">¡Compite por los mejores premios!</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="leaderboard-container">
+                        <div class="table-responsive">
+                            <table class="table table-hover leaderboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Posición</th>
+                                        <th>Jugador</th>
+                                        <th>Puntuación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboardBody">
+                                    <!-- Filled dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premios Section -->
+        <section class="prizes-section mt-5">
+            <div class="section-header text-center text-light mb-4">
+                <h2 class="mb-3">🏆 Premios Especiales 🏆</h2>
+                <p class="lead">¡Gana increíbles premios al alcanzar los primeros lugares!</p>
+            </div>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-4">
+                    <div class="prize-card">
+                        <div class="prize-icon">
+                            <i class="fas fa-trophy text-gold"></i>
+                        </div>
+                        <h3 class="text-gold">1er Lugar</h3>
+                        <div class="prize-image">🎁</div>
+                        <p>Premio Sorpresa Especial</p>
+                        <span class="prize-tag">¡Premio Mayor!</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="prize-card">
+                        <div class="prize-icon">
+                            <i class="fas fa-medal text-silver"></i>
+                        </div>
+                        <h3 class="text-silver">2do Lugar</h3>
+                        <div class="prize-image">🎁</div>
+                        <p>Premio Sorpresa</p>
+                        <span class="prize-tag">¡Excelente Premio!</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="prize-card">
+                        <div class="prize-icon">
+                            <i class="fas fa-award text-bronze"></i>
+                        </div>
+                        <h3 class="text-bronze">3er Lugar</h3>
+                        <div class="prize-image">🎁</div>
+                        <p>Premio Sorpresa</p>
+                        <span class="prize-tag">¡Gran Premio!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Login Requerido -->
+    <div class="modal fade" id="loginRequiredModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-primary text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-lock me-2"></i>¡Acceso Requerido!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="welcome-icon mb-4">
+                        <i class="fas fa-gamepad fa-4x text-warning animate__animated animate__bounce"></i>
+                    </div>
+                    <h4 class="mb-3">¡Estás a un paso de jugar!</h4>
+                    <div class="info-container mb-4">
+                        <p class="lead">Para participar en este emocionante juego necesitas:</p>
+                        <div class="requirements-list">
+                            <div class="requirement-item">
+                                <i class="fas fa-user-circle text-warning fa-2x mb-2"></i>
+                                <p>Tener una cuenta de usuario</p>
+                            </div>
+                            <div class="requirement-item">
+                                <i class="fas fa-sign-in-alt text-success fa-2x mb-2"></i>
+                                <p>Iniciar sesión en el sistema</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefits-section mb-4">
+                        <h5 class="text-warning mb-3">¿Por qué registrarte?</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-trophy text-warning me-2"></i>Compite por los mejores premios</li>
+                            <li><i class="fas fa-star text-warning me-2"></i>Guarda tu puntuación</li>
+                            <li><i class="fas fa-chart-line text-warning me-2"></i>Aparece en el ranking</li>
+                        </ul>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-warning btn-lg mb-2" onclick="showAuthModal('login')">
+                            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                        </button>
+                        <p class="mt-3 mb-2">¿No tienes una cuenta?</p>
+                        <button class="btn btn-outline-light" onclick="showAuthModal('register')">
+                            <i class="fas fa-user-plus me-2"></i>Registrarse
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (existente) -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle">Ingresar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-circle fa-3x text-primary"></i>
+                            <h4 class="mt-2">Bienvenido de nuevo</h4>
+                            <p class="text-muted">Ingresa tus credenciales para continuar</p>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" class="form-control" id="loginUsername" 
+                                       placeholder="Nombre de usuario" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="loginPassword" 
+                                       placeholder="Contraseña" required>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>Ingresar
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form" style="display: none;">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus fa-3x text-primary"></i>
+                            <h4 class="mt-2">Crear cuenta nueva</h4>
+                            <p class="text-muted">Completa el formulario para registrarte</p>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" class="form-control" id="registerUsername" 
+                                       placeholder="Elige un nombre de usuario" required>
+                            </div>
+                            <small class="form-text text-muted">Mínimo 3 caracteres</small>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="registerPassword" 
+                                       placeholder="Elige una contraseña" required>
+                            </div>
+                            <small class="form-text text-muted">Mínimo 6 caracteres</small>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="confirmPassword" 
+                                       placeholder="Confirma tu contraseña" required>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-user-plus me-2"></i>Crear cuenta
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <button type="button" class="btn btn-link" id="toggleAuthMode">
+                            ¿No tienes cuenta? Regístrate aquí
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Un Solo Intento -->
+    <div class="modal fade" id="oneAttemptModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-primary text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="fas fa-info-circle me-2"></i>Un Solo Intento
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="info-icon mb-4">
+                        <i class="fas fa-trophy fa-4x text-warning animate__animated animate__pulse animate__infinite"></i>
+                    </div>
+                    <h4 class="mb-3">¡Ya has jugado <span id="gameNameInModal"></span>!</h4>
+                    <div class="explanation mb-4">
+                        <p>Este juego está diseñado para dar a todos una oportunidad justa de competir.</p>
+                        <p>Para mantener la competencia equilibrada y emocionante:</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Solo se permite un intento por jugador en cada juego</li>
+                            <li><i class="fas fa-star text-warning me-2"></i>Tu puntuación ya está registrada</li>
+                            <li><i class="fas fa-users text-info me-2"></i>Todos compiten bajo las mismas condiciones</li>
+                        </ul>
+                    </div>
+                    <div class="next-steps">
+                        <p class="mb-4">¡Puedes intentar otros juegos disponibles o ver tu posición en la tabla de clasificación!</p>
+                        <button class="btn btn-warning" data-bs-dismiss="modal">
+                            <i class="fas fa-gamepad me-2"></i>Explorar Otros Juegos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html> 
